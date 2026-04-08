@@ -1,0 +1,138 @@
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+
+body {
+  background: #eef3ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  display: flex;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+  width: 900px;
+  max-width: 100%;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #483eff, #8759ff);
+  color: white;
+  padding: 2rem;
+  width: 250px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin: 1rem 0;
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar li.active { opacity: 1; font-weight: bold; }
+
+.sidebar li span {
+  display: inline-block;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: white;
+  color: #483eff;
+  text-align: center;
+  line-height: 25px;
+  margin-right: 10px;
+}
+
+.form-container {
+  padding: 2rem 3rem;
+  flex: 1;
+}
+
+.step { display: none; }
+.step.active { display: block; }
+
+label {
+  display: block;
+  margin: 15px 0;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  transition: border-color 0.2s ease;
+}
+
+input:focus, select:focus {
+  border-color: #483eff;
+  outline: none;
+}
+
+.error-message {
+  display: block;
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 5px;
+  height: 14px;
+}
+
+#planOptions label,
+#addonsList label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#planOptions label:hover,
+#addonsList label:hover {
+  background: #f0f4ff;
+}
+
+#planOptions input[type="radio"],
+#addonsList input[type="checkbox"] {
+  width: auto;
+  transform: scale(1.2);
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+
+button {
+  background: #002e5d;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #004aad;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container { flex-direction: column; }
+  .sidebar { width: 100%; text-align: center; }
+}

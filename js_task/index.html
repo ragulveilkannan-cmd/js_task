@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi Step Form Wizard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <ul>
+        <li class="active"><span>1</span> Your Info</li>
+        <li><span>2</span> Select Plan</li>
+        <li><span>3</span> Add-Ons</li>
+        <li><span>4</span> Summary</li>
+      </ul>
+    </aside>
+
+    <main class="form-container">
+      <form id="multiStepForm" novalidate>
+        <!-- Step 1 -->
+        <div class="step active" data-step="1">
+          <h2>Personal info</h2>
+          <p>Please provide your name, email address, and phone number.</p>
+
+          <label>Name 
+            <input type="text" id="name" required>
+            <span class="error-message"></span>
+          </label>
+
+          <label>Email Address 
+            <input type="email" id="email" required>
+            <span class="error-message"></span>
+          </label>
+
+          <label>Phone Number 
+            <input type="tel" id="phone" required maxlength="10">
+            <span class="error-message"></span>
+          </label>
+
+          <div class="buttons">
+            <button type="button" id="next1">Next Step</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step" data-step="2">
+          <h2>Select Plan</h2>
+          <label>Company Name 
+            <input type="text" id="companyName" required>
+            <span class="error-message"></span>
+          </label>
+
+          <label>Number of Employees 
+            <input type="number" id="employees" required>
+            <span class="error-message"></span>
+          </label>
+
+          <label>Domain 
+            <select id="domain" required>
+              <option value="">Select</option>
+              <option value="CRM">CRM</option>
+              <option value="Ecommerce">Ecommerce</option>
+              <option value="Education">Education</option>
+            </select>
+            <span class="error-message"></span>
+          </label>
+
+          <div id="planOptions"></div>
+
+          <div class="buttons">
+            <button type="button" class="prev">Go Back</button>
+            <button type="button" id="next2">Next Step</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" data-step="3">
+          <h2>Select Add-ons</h2>
+          <div id="addonsList"></div>
+          <div class="buttons">
+            <button type="button" class="prev">Go Back</button>
+            <button type="button" id="next3">Next Step</button>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step" data-step="4">
+          <h2>Summary</h2>
+          <div id="summary"></div>
+          <div class="buttons">
+            <button type="button" class="prev">Go Back</button>
+            <button type="submit">Confirm</button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
